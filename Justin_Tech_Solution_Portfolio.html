@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Justin Tech Solution — professional technology portfolio." />
+  <title>Justin Tech Solution | Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg2:#0b1728;
+      --card:rgba(17,31,52,.72);
+      --text:#f4f7fb;
+      --muted:#aab8cb;
+      --primary:#5ee7ff;
+      --secondary:#8b7cff;
+      --border:rgba(255,255,255,.10);
+      --shadow:0 20px 60px rgba(0,0,0,.28);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(94,231,255,.13), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(139,124,255,.15), transparent 30%),
+        linear-gradient(135deg,var(--bg),var(--bg2));
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92%);margin:auto}
+
+    /* NAVBAR */
+    header{
+      position:fixed;top:0;left:0;width:100%;z-index:1000;
+      background:rgba(7,17,31,.72);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+    }
+    nav{
+      min-height:74px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{font-size:1.15rem;font-weight:800;letter-spacing:.5px}
+    .logo span{color:var(--primary)}
+    .nav-links{display:flex;gap:26px;list-style:none}
+    .nav-links a{color:var(--muted);font-weight:600;transition:.25s}
+    .nav-links a:hover{color:var(--primary)}
+    .menu-btn{
+      display:none;background:none;border:0;color:white;font-size:1.7rem;cursor:pointer
+    }
+
+    /* HERO */
+    .hero{min-height:100vh;display:grid;place-items:center;padding:120px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 13px;border:1px solid rgba(94,231,255,.25);
+      background:rgba(94,231,255,.07);border-radius:999px;
+      color:var(--primary);font-weight:700;font-size:.85rem;margin-bottom:20px
+    }
+    h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.95;letter-spacing:-4px}
+    h1 .gradient{
+      background:linear-gradient(90deg,var(--primary),#fff,var(--secondary));
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .hero p{color:var(--muted);font-size:1.12rem;max-width:650px;margin:25px 0}
+    .buttons{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:13px 20px;border-radius:12px;font-weight:800;border:1px solid var(--border);
+      cursor:pointer;transition:.25s
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--primary),var(--secondary));color:#06101c;border:0}
+    .btn-secondary{background:rgba(255,255,255,.04)}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(94,231,255,.15)}
+
+    .profile-card{
+      width:min(360px,100%);margin:auto;padding:16px;border-radius:28px;
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+      border:1px solid var(--border);box-shadow:var(--shadow);
+      transform:rotate(2deg)
+    }
+    .profile-photo{
+      aspect-ratio:1/1;border-radius:20px;overflow:hidden;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#152d46,#101b31);
+      color:#9eb2c9;font-size:1rem;text-align:center;padding:25px
+    }
+    .profile-photo img{width:100%;height:100%;object-fit:cover}
+    .profile-info{padding:18px 8px 5px}
+    .profile-info strong{font-size:1.3rem}
+    .profile-info small{display:block;color:var(--muted);margin-top:4px}
+
+    section{padding:95px 0}
+    .section-title{text-align:center;margin-bottom:50px}
+    .section-title span{color:var(--primary);font-weight:800}
+    .section-title h2{font-size:clamp(2rem,5vw,3rem);margin:7px 0}
+    .section-title p{color:var(--muted);max-width:650px;margin:auto}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:22px;
+      padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(12px)
+    }
+    .card h3{margin-bottom:12px}
+    .card p{color:var(--muted)}
+    .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+    .fact{padding:18px;border:1px solid var(--border);border-radius:15px;background:rgba(255,255,255,.03)}
+    .fact strong{display:block;color:var(--primary);font-size:1.3rem}
+
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .service{transition:.3s}
+    .service:hover{transform:translateY(-8px);border-color:rgba(94,231,255,.35)}
+    .icon{
+      width:52px;height:52px;display:grid;place-items:center;border-radius:15px;
+      background:rgba(94,231,255,.09);color:var(--primary);font-size:1.45rem;margin-bottom:18px
+    }
+    .service p{color:var(--muted)}
+
+    .skills{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .skill{margin-bottom:20px}
+    .skill-top{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700}
+    .bar{height:9px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+    .fill{
+      height:100%;width:0;border-radius:99px;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      transition:width 1.2s ease
+    }
+
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project{overflow:hidden;padding:0}
+    .project-top{
+      height:175px;padding:24px;display:flex;align-items:end;
+      background:linear-gradient(135deg,#132d43,#151d3d)
+    }
+    .project-top span{font-size:2.4rem}
+    .project-body{padding:22px}
+    .project-body p{color:var(--muted);margin:9px 0 18px}
+    .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+    .tag{font-size:.75rem;padding:5px 9px;border-radius:99px;background:rgba(94,231,255,.08);color:var(--primary)}
+
+    .timeline{max-width:800px;margin:auto;border-left:2px solid rgba(94,231,255,.22);padding-left:28px}
+    .timeline-item{position:relative;margin-bottom:28px}
+    .timeline-item::before{
+      content:"";position:absolute;left:-37px;top:5px;width:14px;height:14px;border-radius:50%;
+      background:var(--primary);box-shadow:0 0 18px var(--primary)
+    }
+    .timeline-item span{color:var(--primary);font-size:.85rem;font-weight:800}
+    .timeline-item p{color:var(--muted)}
+
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}
+    .contact-list{display:grid;gap:15px;margin-top:20px}
+    .contact-item{padding:16px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.03)}
+    .contact-item strong{display:block}
+    .contact-item span{color:var(--muted);font-size:.9rem}
+    form{display:grid;gap:14px}
+    input,textarea{
+      width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--border);
+      background:rgba(255,255,255,.04);color:white;outline:none;font:inherit
+    }
+    input:focus,textarea:focus{border-color:var(--primary)}
+    textarea{min-height:150px;resize:vertical}
+    .form-note{font-size:.82rem;color:var(--muted)}
+
+    footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted)}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .socials{display:flex;gap:15px}
+    .socials a:hover{color:var(--primary)}
+
+    .reveal{opacity:0;transform:translateY(25px);transition:.7s}
+    .reveal.show{opacity:1;transform:none}
+    #topBtn{
+      position:fixed;right:22px;bottom:22px;width:45px;height:45px;border:1px solid var(--border);
+      border-radius:50%;background:rgba(9,20,35,.9);color:white;cursor:pointer;display:none;z-index:900
+    }
+
+    @media(max-width:850px){
+      .nav-links{
+        position:absolute;top:74px;left:0;width:100%;display:none;
+        flex-direction:column;padding:20px;background:rgba(7,17,31,.97);border-bottom:1px solid var(--border)
+      }
+      .nav-links.open{display:flex}
+      .menu-btn{display:block}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{padding-top:120px}
+      .profile-card{max-width:300px}
+      .services,.projects{grid-template-columns:1fr 1fr}
+      .skills{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      h1{letter-spacing:-2px}
+      .services,.projects,.facts{grid-template-columns:1fr}
+      section{padding:75px 0}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#home">Justin <span>Tech Solution</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">● Available for opportunities</div>
+          <h1>Building <span class="gradient">digital solutions</span> that matter.</h1>
+          <p>
+            I'm Justin, the creative mind behind <strong>Justin Tech Solution</strong>.
+            I build modern websites, useful digital experiences and technology solutions
+            designed to help people and businesses move forward.
+          </p>
+          <div class="buttons">
+            <a href="#projects" class="btn btn-primary">View My Work →</a>
+            <a href="#contact" class="btn btn-secondary">Let's Work Together</a>
+          </div>
+        </div>
+
+        <div class="profile-card reveal">
+          <div class="profile-photo">
+     <img src="C:\Users\Hp EliteBook\Desktop\web\me.jpeg" alt="">
+               
+            <div>
+              <div style="font-size:3rem;margin-bottom:8px">👨🏽‍💻</div>
+              <strong>Your Picture Goes Here</strong>
+              <p style="font-size:.85rem;margin-top:6px;color:#8fa4bc">
+                Save your photo as <b>profile.jpg</b> beside this HTML file,
+                then replace this placeholder with an img tag.
+              </p>
+            </div>
+          </div>
+          <div class="profile-info">
+            <strong>Justin</strong>
+            <small>Technology Professional • Creator • Problem Solver</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>ABOUT ME</span>
+          <h2>Turning ideas into useful technology.</h2>
+          <p>A professional introduction to the person and purpose behind Justin Tech Solution.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card reveal">
+            <h3>Who I Am</h3>
+            <p>
+              I am Justin, a passionate technology enthusiast focused on creating clean,
+              practical and user-friendly digital solutions. I enjoy learning, building,
+              solving problems and turning ideas into working products.
+            </p>
+            <div class="facts">
+              <div class="fact"><strong>Creative</strong><span>Ideas → Solutions</span></div>
+              <div class="fact"><strong>Reliable</strong><span>Quality-focused</span></div>
+              <div class="fact"><strong>Curious</strong><span>Always learning</span></div>
+              <div class="fact"><strong>Driven</strong><span>Goal-oriented</span></div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>My Mission</h3>
+            <p>
+              My goal is to use technology to make things simpler, smarter and more useful.
+              Justin Tech Solution is built around creativity, professionalism and a
+              commitment to delivering digital experiences that people can actually use.
+            </p>
+            <br>
+            <p><strong>What I value:</strong> clean design, functionality, learning, communication and results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>SERVICES</span>
+          <h2>What I can help you build.</h2>
+          <p>Flexible digital services for personal brands, students, creators and businesses.</p>
+        </div>
+
+        <div class="services">
+          <div class="card service reveal"><div class="icon">⌘</div><h3>Web Development</h3><p>Responsive and modern websites built with clean HTML, CSS and JavaScript.</p></div>
+          <div class="card service reveal"><div class="icon">✦</div><h3>UI / Web Design</h3><p>Professional layouts with strong visual hierarchy, responsive design and smooth interactions.</p></div>
+          <div class="card service reveal"><div class="icon">⚙</div><h3>JavaScript Solutions</h3><p>Interactive features, dynamic interfaces, forms, navigation and browser-based functionality.</p></div>
+          <div class="card service reveal"><div class="icon">▣</div><h3>Portfolio Websites</h3><p>Personal websites that present skills, projects, achievements and services professionally.</p></div>
+          <div class="card service reveal"><div class="icon">◈</div><h3>Digital Solutions</h3><p>Simple technology ideas transformed into practical and usable digital experiences.</p></div>
+          <div class="card service reveal"><div class="icon">↗</div><h3>Website Improvement</h3><p>Improve existing pages with responsive layouts, cleaner design and better user experience.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>SKILLS</span>
+          <h2>My technical toolkit.</h2>
+          <p>These are example proficiency levels you can edit to match your real experience.</p>
+        </div>
+
+        <div class="skills">
+          <div class="card reveal">
+            <div class="skill"><div class="skill-top"><span>HTML</span><span>90%</span></div><div class="bar"><div class="fill" data-width="90%"></div></div></div>
+            <div class="skill"><div class="skill-top"><span>CSS</span><span>85%</span></div><div class="bar"><div class="fill" data-width="85%"></div></div></div>
+            <div class="skill"><div class="skill-top"><span>JavaScript</span><span>75%</span></div><div class="bar"><div class="fill" data-width="75%"></div></div></div>
+          </div>
+          <div class="card reveal">
+            <div class="skill"><div class="skill-top"><span>Responsive Design</span><span>88%</span></div><div class="bar"><div class="fill" data-width="88%"></div></div></div>
+            <div class="skill"><div class="skill-top"><span>UI Design</span><span>80%</span></div><div class="bar"><div class="fill" data-width="80%"></div></div></div>
+            <div class="skill"><div class="skill-top"><span>Problem Solving</span><span>90%</span></div><div class="bar"><div class="fill" data-width="90%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>PROJECTS</span>
+          <h2>Selected work.</h2>
+          <p>Replace these sample projects with your real projects and links.</p>
+        </div>
+
+        <div class="projects">
+          <article class="card project reveal">
+            <div class="project-top"><span>🌐</span></div>
+            <div class="project-body">
+              <h3>Business Website</h3>
+              <p>A responsive business website focused on clear services, trust and easy navigation.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+              <a class="btn btn-secondary" href="#contact">View Project</a>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project-top"><span>💼</span></div>
+            <div class="project-body">
+              <h3>Personal Portfolio</h3>
+              <p>A modern portfolio designed to showcase skills, experience and creative projects.</p>
+              <div class="tags"><span class="tag">Responsive</span><span class="tag">UI</span><span class="tag">JS</span></div>
+              <a class="btn btn-secondary" href="#contact">View Project</a>
+            </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project-top"><span>⚡</span></div>
+            <div class="project-body">
+              <h3>Interactive Web App</h3>
+              <p>A browser-based interface with interactive components and dynamic user actions.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag">DOM</span><span class="tag">UX</span></div>
+              <a class="btn btn-secondary" href="#contact">View Project</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>MY JOURNEY</span>
+          <h2>Learning. Building. Growing.</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal"><span>01 — LEARNING</span><h3>Building the foundation</h3><p>Learning web technologies and understanding how websites and digital products work.</p></div>
+          <div class="timeline-item reveal"><span>02 — BUILDING</span><h3>Turning knowledge into projects</h3><p>Creating practical websites and experimenting with interfaces, layouts and JavaScript.</p></div>
+          <div class="timeline-item reveal"><span>03 — GROWING</span><h3>Justin Tech Solution</h3><p>Developing a professional personal brand focused on technology, creativity and useful solutions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <span>CONTACT</span>
+          <h2>Let's build something useful.</h2>
+          <p>Send a message through the form below. The form validates your input and opens your email app to send the message.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card reveal">
+            <h3>Start a conversation</h3>
+            <p>Tell me what you want to build, improve or learn. I'll keep the conversation focused on the solution.</p>
+            <div class="contact-list">
+              <div class="contact-item"><strong>Brand</strong><span>Justin Tech Solution</span></div>
+              <div class="contact-item"><strong>Focus</strong><span>Web • Design • Technology</span></div>
+              <div class="contact-item"><strong>Availability</strong><span>Open to suitable projects and opportunities</span></div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <form id="contactForm">
+              <input id="name" type="text" placeholder="Your name" required />
+              <input id="email" type="email" placeholder="Your email" required />
+              <input id="subject" type="text" placeholder="Subject" required />
+              <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+              <button class="btn btn-primary" type="submit">Send Message →</button>
+              <p class="form-note">No email address is displayed on the website. Your mail app will open when you submit.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Justin Tech Solution. Built with HTML, CSS & JavaScript.</p>
+      <div class="socials">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Reveal animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Skill bars
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.querySelectorAll(".fill").forEach(fill => {
+            fill.style.width = fill.dataset.width;
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.25});
+    document.querySelectorAll("#skills .card").forEach(card => skillObserver.observe(card));
+
+    // Contact form: opens the visitor's default email application.
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if(!name || !email || !subject || !message){
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      // Add your real receiving email below when you are ready.
+      const destination = "YOUR_EMAIL@example.com";
+      const body =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        message;
+
+      if(destination.includes("YOUR_EMAIL")){
+        alert("The form is working. Add your receiving email inside the JavaScript variable named 'destination' to enable sending.");
+        return;
+      }
+
+      window.location.href =
+        "mailto:" + destination +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    });
+
+    // Back to top
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 500 ? "block" : "none";
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
